@@ -2,6 +2,7 @@
 
 **Start**
 
+- [Features](Features)
 - [Getting Started](Getting-Started)
 - [Installation](Installation)
 - [Configuration](Configuration)

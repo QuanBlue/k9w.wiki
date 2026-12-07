@@ -122,6 +122,6 @@ kubectl -n k9w exec deploy/k9w -- k9w user add alice --group k9w:super-admin
 
 <div align="center">
 
-[← Home](Home) &nbsp;|&nbsp; [Installation →](Installation)
+[← Features](Features) &nbsp;|&nbsp; [Installation →](Installation)
 
 </div>

@@ -13,7 +13,7 @@
 <a href="https://github.com/QuanBlue/k9w/actions/workflows/image.yml"><img src="https://github.com/QuanBlue/k9w/actions/workflows/image.yml/badge.svg?branch=master" alt="image workflow status"></a>
 </p>
 
-<p><a href="https://github.com/QuanBlue/k9w/wiki/Installation"><b>Install</b></a> &nbsp;·&nbsp; <a href="https://github.com/QuanBlue/k9w/wiki/Configuration"><b>Configure</b></a> &nbsp;·&nbsp; <a href="https://github.com/QuanBlue/k9w/wiki/Keybindings"><b>Keys</b></a> &nbsp;·&nbsp; <a href="https://github.com/QuanBlue/k9w/wiki/Security"><b>Security</b></a> &nbsp;·&nbsp; <a href="https://github.com/QuanBlue/k9w/wiki/Releases"><b>Releases</b></a></p>
+<p><a href="https://github.com/QuanBlue/k9w/wiki/Features"><b>Features</b></a> &nbsp;·&nbsp; <a href="https://github.com/QuanBlue/k9w/wiki/Installation"><b>Install</b></a> &nbsp;·&nbsp; <a href="https://github.com/QuanBlue/k9w/wiki/Configuration"><b>Configure</b></a> &nbsp;·&nbsp; <a href="https://github.com/QuanBlue/k9w/wiki/Keybindings"><b>Keys</b></a> &nbsp;·&nbsp; <a href="https://github.com/QuanBlue/k9w/wiki/Security"><b>Security</b></a> &nbsp;·&nbsp; <a href="https://github.com/QuanBlue/k9w/wiki/Releases"><b>Releases</b></a></p>
 
 <img src="images/demo.gif" alt="k9w demo: browsing a Kubernetes cluster from the keyboard" width="800">
 
@@ -115,6 +115,7 @@ More: [demo and screenshots](https://github.com/QuanBlue/k9w/tree/master/docs/de
 
 | I want to | Page |
 |---|---|
+| See everything k9w does | [Features](Features) |
 | Try it locally, or do the quickest in-cluster install | [Getting Started](Getting-Started) |
 | Install with Helm or Kustomize, upgrade, uninstall, set up Ingress or Gateway | [Installation](Installation) |
 | Change chart values, flags and environment variables | [Configuration](Configuration) |
@@ -136,6 +137,6 @@ Inside the app, `:guide` opens the user guide and `?` shows the keys of the curr
 
 <div align="center">
 
-[Getting Started →](Getting-Started)
+[Features →](Features)
 
 </div>
