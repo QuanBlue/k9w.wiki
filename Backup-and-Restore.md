@@ -1,5 +1,9 @@
 # Backup and Restore
 
+> Encrypted backups of everything k9w stores, by hand or on a schedule to object storage.
+
+**On this page:** [What a backup holds](#what-a-backup-holds) · [Manual backup](#manual-backup) · [Restore](#restore) · [Scheduled backups to object storage](#scheduled-backups-to-object-storage)
+
 Everything k9w knows is in its Secrets (in a cluster) or in files next to the users file (local mode). A deleted namespace or Secret is only recovered from a backup. Set one up right after the install.
 
 Full runbook: [docs/deploy.md](https://github.com/QuanBlue/k9w/blob/master/docs/deploy.md#backup-and-restore).
@@ -8,6 +12,7 @@ Full runbook: [docs/deploy.md](https://github.com/QuanBlue/k9w/blob/master/docs/
 
 Keys, accounts, AI settings and keys, remote clusters and access tables, statistics, usage counts and UI preferences. **AI conversations only if you include them.** The audit log is not included.
 
+> [!CAUTION]
 > A backup and its passphrase give every key k9w has. Store it like cluster credentials.
 
 ## Manual backup
@@ -25,6 +30,11 @@ Local mode:
 ```sh
 k9w backup --users-file users.json
 ```
+
+<p align="center">
+<img src="images/admin-server.png" alt="Admin console sidebar with Backup as section 6" width="800"><br>
+<em>Backup is section 6 of the admin console (shown here: section 4, Server).</em>
+</p>
 
 ## Restore
 
@@ -46,7 +56,8 @@ What happens:
 - A different external URL makes passkeys unusable; users sign in with TOTP or a recovery code.
 - Deleted accounts or revoked credentials that were in the backup come back: rotate such credentials.
 
-**A restore trusts the file completely.** Restore only files you made or trust.
+> [!WARNING]
+> **A restore trusts the file completely.** Restore only files you made or trust.
 
 If a restore fails halfway, restore the safety backup. `k9w restore --namespace k9w --unlock` removes a leftover lock.
 
@@ -89,6 +100,15 @@ Restore from the bucket:
 k9w restore --namespace k9w --from s3://k9w-backups/k9w/<file>.k9wb --identity k9w-backup-1.txt --dry-run
 ```
 
-Losing every identity loses every backup.
+> [!CAUTION]
+> Losing every identity loses every backup.
 
 In local mode, super-admins can edit these settings in the console (Backup, `c`). In a cluster they come from Helm values.
+
+---
+
+<div align="center">
+
+[← Admin Console](Admin-Console) &nbsp;|&nbsp; [Troubleshooting and FAQ →](Troubleshooting-and-FAQ)
+
+</div>

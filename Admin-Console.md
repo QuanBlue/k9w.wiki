@@ -1,11 +1,18 @@
 # Admin Console
 
+> Users, clusters, settings, backups, statistics and the audit log, in `:admin`.
+
+**On this page:** [1. Users](#1-users) · [2. Clusters](#2-clusters) · [3. Security](#3-security) · [4. Server](#4-server) · [5. AI](#5-ai) · [6. Backup](#6-backup) · [7. Statistics](#7-statistics) · [8. Audit log](#8-audit-log)
+
 Open it with `:admin` (or the Admin button). It exists in local and in-cluster mode, not in dev mode.
 
 - Members of `k9w:super-admin` see all eight sections.
 - A [k9w cluster admin](Users-Roles-and-Access#k9w-cluster-admin) sees Users, Clusters, Statistics and Audit log, limited to its clusters.
 
-Number keys jump between sections, `Tab` moves between the sidebar and the content, `?` lists the keys. Changes need a second-factor verification from the last 5 minutes.
+Number keys jump between sections, <kbd>Tab</kbd> moves between the sidebar and the content, <kbd>?</kbd> lists the keys.
+
+> [!IMPORTANT]
+> Changes need a second-factor verification from the last 5 minutes.
 
 | # | Section | Local mode | In a cluster |
 |---|---|---|---|
@@ -22,14 +29,25 @@ Number keys jump between sections, `Tab` moves between the sidebar and the conte
 
 Add users (one-time enrollment link), edit groups, disable, reset password or 2FA, sign out, unlock, delete. `i` explains what each group can do. You cannot change your own account here.
 
+<p align="center">
+<img src="images/admin-users.png" alt="Admin console: users and groups" width="800"><br>
+<em>Users, grouped by group, with 2FA state and status.</em>
+</p>
+
 ## 2. Clusters
 
 The primary cluster (`default`) and remote clusters. Shows status, version, nodes, CPU, memory and latency.
 
 - Add with a pasted kubeconfig, a token or a client certificate. `exec` and `auth-provider` plugins are refused.
-- `t` test, `x` access table, `y` RBAC manifest, `m` label and colour.
 - Users switch clusters with `:ctx`.
 - In a cluster, allow egress to remote API servers with `networkPolicy.egressToClusters`.
+
+| Key | Action |
+|---|---|
+| <kbd>t</kbd> | Test |
+| <kbd>x</kbd> | Access table |
+| <kbd>y</kbd> | RBAC manifest |
+| <kbd>m</kbd> | Label and colour |
 
 ## 3. Security
 
@@ -45,9 +63,27 @@ Locked out in local mode:
 k9w settings reset --users-file ~/.config/k9w/users.json
 ```
 
+<table>
+<tr>
+<td width="50%" align="center" valign="top">
+<img src="images/admin-security.png" alt="Admin console: Security section"><br>
+<em>Security (local mode)</em>
+</td>
+<td width="50%" align="center" valign="top">
+<img src="images/admin-server.png" alt="Admin console: Server section"><br>
+<em>Server (local mode)</em>
+</td>
+</tr>
+</table>
+
 ## 5. AI
 
 Providers, models, shared keys, allowed groups, limits, usage and the Prometheus connection. A configuration saved here replaces the `--ai-config` file until you reset it. See [AI Assistant](AI-Assistant).
+
+<p align="center">
+<img src="images/ai-providers.png" alt="Admin console: AI section" width="800"><br>
+<em>AI providers and models (test provider).</em>
+</p>
 
 ## 6. Backup
 
@@ -61,4 +97,15 @@ Charts for 24 hours, 7 or 30 days: assistant questions, tokens and estimated cos
 
 Filter by user, action and outcome; search; `Enter` shows an event in full. The log always goes to standard output too. Without a volume, a pod keeps only the latest 5000 events in memory, and with several replicas you see the events of the one that answered.
 
-![Audit log](https://raw.githubusercontent.com/QuanBlue/k9w/master/site/img/audit.webp)
+<p align="center">
+<img src="images/admin-audit.png" alt="Admin console: audit log" width="800"><br>
+<em>The audit log with its user, action and outcome filters.</em>
+</p>
+
+---
+
+<div align="center">
+
+[← AI Assistant](AI-Assistant) &nbsp;|&nbsp; [Backup and Restore →](Backup-and-Restore)
+
+</div>

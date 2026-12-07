@@ -1,12 +1,20 @@
 # Security
 
+> The safe defaults, the controls and their limits, and how to report a vulnerability.
+
+**On this page:** [Reporting a vulnerability](#reporting-a-vulnerability) · [Safe defaults](#safe-defaults) · [Controls](#controls) · [Threat model in brief](#threat-model-in-brief) · [What you must do](#what-you-must-do) · [Known limits](#known-limits) · [Not verified yet](#not-verified-yet) · [Verify what you run](#verify-what-you-run)
+
 A summary of [docs/security.md](https://github.com/QuanBlue/k9w/blob/master/docs/security.md), which describes the full threat model, every control and its limits.
 
+> [!WARNING]
 > k9w can read Secrets and open shells. It is in early development and has had **no independent security review or penetration test**.
 
 ## Reporting a vulnerability
 
-Report **privately**; do not open a public issue. Go to the repository's **Security** tab, choose **Report a vulnerability**, and include the affected version or commit, steps to reproduce and the impact. See [SECURITY.md](https://github.com/QuanBlue/k9w/blob/master/SECURITY.md).
+> [!IMPORTANT]
+> Report **privately**; do not open a public issue.
+
+Go to the repository's **Security** tab, choose **Report a vulnerability**, and include the affected version or commit, steps to reproduce and the impact. See [SECURITY.md](https://github.com/QuanBlue/k9w/blob/master/SECURITY.md).
 
 Fixes go to the default branch (and `edge`) and the next release; older releases are not patched.
 
@@ -21,6 +29,11 @@ Fixes go to the default branch (and `edge`) and the next release; older releases
 | AI assistant | Off |
 | Two-factor | Required when login is on |
 
+<p align="center">
+<img src="images/secret-masked.png" alt="Secret YAML with masked values" width="800"><br>
+<em>Secret values stay masked when reveal is off.</em>
+</p>
+
 ## Controls
 
 - **Accounts:** argon2id passwords, TOTP or passkeys, waits after failed sign-ins.
@@ -31,6 +44,11 @@ Fixes go to the default branch (and `edge`) and the next release; older releases
 - **Self-protection:** k9w's own namespace or objects are hidden from non-super-admins; user records carry an integrity MAC.
 - **Audit:** logins, writes, reveals, shells, port forwards and admin changes, on standard output.
 - **No telemetry.** Besides your API servers, k9w calls only what you configure: AI provider, Prometheus, audit webhook, object storage and kubelets.
+
+<p align="center">
+<img src="images/step-up.png" alt="Two-factor step-up dialog before opening a shell" width="800"><br>
+<em>Step-up: opening a shell asks for a fresh code.</em>
+</p>
 
 ## Threat model in brief
 
@@ -63,3 +81,11 @@ Production or managed clusters, replicas under load, proxies other than Envoy Ga
 ## Verify what you run
 
 Images, the chart and the downloadable program are signed with cosign (keyless): [image](https://github.com/QuanBlue/k9w/blob/master/docs/security.md#verify-the-image), [chart](https://github.com/QuanBlue/k9w/blob/master/docs/security.md#verify-the-chart), [program](https://github.com/QuanBlue/k9w/blob/master/docs/security.md#verify-the-program).
+
+---
+
+<div align="center">
+
+[← Users, Roles and Access](Users-Roles-and-Access) &nbsp;|&nbsp; [Development →](Development)
+
+</div>

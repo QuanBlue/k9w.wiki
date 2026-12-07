@@ -1,6 +1,11 @@
 # Troubleshooting and FAQ
 
-Start with the pod log and the header diagnostic (`!`):
+> Common errors by area, and short answers to common questions.
+
+**On this page:** [Address and sign-in](#address-and-sign-in) · [Certificate not trusted](#certificate-not-trusted) · [Metrics show n/a](#metrics-show-na) · [Permissions](#permissions) · [Pod and install](#pod-and-install) · [AI assistant](#ai-assistant) · [FAQ](#faq)
+
+> [!TIP]
+> Start with the pod log and the header diagnostic (<kbd>!</kbd>).
 
 ```sh
 kubectl -n k9w logs deploy/k9w
@@ -18,6 +23,11 @@ kubectl -n k9w logs deploy/k9w
 | Everyone hits the sign-in limit together | Set `trustedProxies` to your proxy's addresses |
 | Passkeys are not offered | They need a host name with HTTPS, or `localhost`, not an IP address |
 | Lost second factor | Use a recovery code, or an admin runs `k9w user reset-2fa <name>` |
+
+<p align="center">
+<img src="images/access-denied.png" alt="Access denied screen" width="700"><br>
+<em>Access denied: the account has a group that is not in the allowlist.</em>
+</p>
 
 ## Certificate not trusted
 
@@ -48,6 +58,11 @@ CPU and memory need metrics-server to be installed and ready, and the identity k
 | `503 cluster_checking` | k9w is still checking that cluster's credentials. Try again |
 | `feature_disabled` | The feature is off; see [Configuration](Configuration) |
 
+<p align="center">
+<img src="images/empty-list.png" alt="Empty resource list with a message" width="800"><br>
+<em>An empty list says so; it is not an error.</em>
+</p>
+
 ## Pod and install
 
 | Symptom | Cause and fix |
@@ -58,6 +73,11 @@ CPU and memory need metrics-server to be installed and ready, and the identity k
 | `507 state_full` | A state Secret is full (1 MiB). Delete unused accounts, passkeys or clusters |
 | Remote cluster unreachable | Allow egress with `networkPolicy.egressToClusters`; loopback addresses need `--cluster-allow-cidrs` |
 | `helm rollback` says `no Secret with the name "k9w-users" found` | Run the same command again, without `--force` |
+
+<p align="center">
+<img src="images/invalid-setting.png" alt="Rejected session timeout in the admin console" width="800"><br>
+<em>An invalid setting is refused, with the reason (here: a 5 second idle timeout).</em>
+</p>
 
 ## AI assistant
 
@@ -81,4 +101,12 @@ CPU and memory need metrics-server to be installed and ready, and the identity k
 
 **Which version is this?** `:about`.
 
-Still stuck? Open an [issue](https://github.com/QuanBlue/k9w/issues). For security problems, see [Security](Security).
+Still stuck? Open an [issue](https://github.com/QuanBlue/k9w/issues). For security problems, do not open a public issue: see [Security](Security#reporting-a-vulnerability).
+
+---
+
+<div align="center">
+
+[← Backup and Restore](Backup-and-Restore) &nbsp;|&nbsp; [Users, Roles and Access →](Users-Roles-and-Access)
+
+</div>

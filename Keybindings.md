@@ -1,40 +1,50 @@
 # Keybindings
 
-A summary. The full reference is [docs/keybindings.md](https://github.com/QuanBlue/k9w/blob/master/docs/keybindings.md); in the app, `?` shows the keys of the current view.
+> The keys and commands of k9w, in the k9s style. In the app, `?` shows the keys of the current view.
 
-Keys do not fire while the focus is in a text field, the terminal or the YAML editor.
+**On this page:** [Move and navigate](#move-and-navigate) · [Resource lists](#resource-lists) · [Filters](#filters) · [Write actions](#write-actions) · [Logs](#logs) · [Shell](#shell) · [Helm releases (:helm)](#helm-releases-helm) · [Command bar](#command-bar) · [Differences from k9s](#differences-from-k9s)
+
+A summary. The full reference is [docs/keybindings.md](https://github.com/QuanBlue/k9w/blob/master/docs/keybindings.md).
+
+> [!NOTE]
+> Keys do not fire while the focus is in a text field, the terminal or the YAML editor.
 
 ## Move and navigate
 
 | Key | Action |
 |---|---|
-| `j` `k` `↓` `↑` | Down / up |
-| `g` / `G` | Top / bottom |
-| `Ctrl-f` / `Ctrl-b` | Page down / up |
-| `Enter` / `Esc` | Drill down / go back |
-| `:` | Command bar |
-| `/` | Filter |
-| `?` | Help |
-| `!` | Cluster diagnostic |
+| <kbd>j</kbd> <kbd>k</kbd> <kbd>↓</kbd> <kbd>↑</kbd> | Down / up |
+| <kbd>g</kbd> / <kbd>G</kbd> | Top / bottom |
+| <kbd>Ctrl-f</kbd> / <kbd>Ctrl-b</kbd> | Page down / up |
+| <kbd>Enter</kbd> / <kbd>Esc</kbd> | Drill down / go back |
+| <kbd>:</kbd> | Command bar |
+| <kbd>/</kbd> | Filter |
+| <kbd>?</kbd> | Help |
+| <kbd>!</kbd> | Cluster diagnostic |
+
+<p align="center">
+<img src="images/command-prompt.png" alt="Command bar completing deployments" width="800"><br>
+<em>The command bar (<code>:</code>) completes as you type.</em>
+</p>
 
 ## Resource lists
 
 | Key | Action |
 |---|---|
-| `d` `y` | Describe / YAML |
-| `l` `p` | Logs / previous logs |
-| `Shift-l` | Logs of all containers of a pod |
-| `s` | Shell (pods, containers) |
-| `Shift-f` | Port forward |
-| `Shift-j` | Jump to the owner |
-| `Shift-x` | XRay of a workload |
-| `Shift-b` | Bookmark the list (`:bm`) |
-| `w` | Wide columns |
-| `N` `A` `S` `R` `T` | Sort by Name, Age, Status, Ready, Restarts |
-| `Shift-c` `Shift-m` | Sort by CPU / memory |
-| `0`-`9` | Namespace shortcuts (`0` is all) |
-| `Space` `Ctrl-a` `Ctrl-\` | Mark a row / all shown / clear |
-| `a` | Assistant (when on) |
+| <kbd>d</kbd> <kbd>y</kbd> | Describe / YAML |
+| <kbd>l</kbd> <kbd>p</kbd> | Logs / previous logs |
+| <kbd>Shift-l</kbd> | Logs of all containers of a pod |
+| <kbd>s</kbd> | Shell (pods, containers) |
+| <kbd>Shift-f</kbd> | Port forward |
+| <kbd>Shift-j</kbd> | Jump to the owner |
+| <kbd>Shift-x</kbd> | XRay of a workload |
+| <kbd>Shift-b</kbd> | Bookmark the list (`:bm`) |
+| <kbd>w</kbd> | Wide columns |
+| <kbd>N</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>R</kbd> <kbd>T</kbd> | Sort by Name, Age, Status, Ready, Restarts |
+| <kbd>Shift-c</kbd> <kbd>Shift-m</kbd> | Sort by CPU / memory |
+| <kbd>0</kbd>-<kbd>9</kbd> | Namespace shortcuts (`0` is all) |
+| <kbd>Space</kbd> <kbd>Ctrl-a</kbd> <kbd>Ctrl-&#92;</kbd> | Mark a row / all shown / clear |
+| <kbd>a</kbd> | Assistant (when on) |
 
 ## Filters
 
@@ -48,47 +58,65 @@ Keys do not fire while the focus is in a text field, the terminal or the YAML ed
 
 ## Write actions
 
-These need `--read-only=false` (Secret keys need `--feature-secret-reveal`), your RBAC, and with login a recent second factor.
+> [!IMPORTANT]
+> These need `--read-only=false` (Secret keys need `--feature-secret-reveal`), your RBAC, and with login a recent second factor.
 
 | Key | Where | Action |
 |---|---|---|
-| `e` | List, describe, YAML | Edit the YAML |
-| `Ctrl-d` | Lists | Delete (type the name) |
-| `Ctrl-k` | Pods | Kill (force delete) |
-| `s` | Deployments and other scalables | Scale |
-| `r` | Deployments, StatefulSets, DaemonSets | Rollout restart |
-| `c` / `u` / `r` | Nodes | Cordon / uncordon / drain |
-| `i` | Pods and workloads | Set image |
-| `t` / `s` | CronJobs | Trigger / suspend or resume |
-| `h` | Workloads | Rollout history (a read); `r` there rolls back |
-| `x` | Secrets | Decode |
+| <kbd>e</kbd> | List, describe, YAML | Edit the YAML |
+| <kbd>Ctrl-d</kbd> | Lists | Delete (type the name) |
+| <kbd>Ctrl-k</kbd> | Pods | Kill (force delete) |
+| <kbd>s</kbd> | Deployments and other scalables | Scale |
+| <kbd>r</kbd> | Deployments, StatefulSets, DaemonSets | Rollout restart |
+| <kbd>c</kbd> / <kbd>u</kbd> / <kbd>r</kbd> | Nodes | Cordon / uncordon / drain |
+| <kbd>i</kbd> | Pods and workloads | Set image |
+| <kbd>t</kbd> / <kbd>s</kbd> | CronJobs | Trigger / suspend or resume |
+| <kbd>h</kbd> | Workloads | Rollout history (a read); `r` there rolls back |
+| <kbd>x</kbd> | Secrets | Decode |
 
 The editor is vim: it opens in normal mode; `:w` applies, `:wq` applies and leaves, `:q` leaves, `Ctrl-s` applies and goes back.
+
+<table>
+<tr>
+<td width="50%" align="center" valign="top">
+<img src="images/editor-dark.png" alt="YAML editor in vim normal mode, dark theme"><br>
+<em>The vim editor, dark</em>
+</td>
+<td width="50%" align="center" valign="top">
+<img src="images/editor-light.png" alt="YAML editor in vim normal mode, light theme"><br>
+<em>The vim editor, light</em>
+</td>
+</tr>
+</table>
 
 ## Logs
 
 | Key | Action |
 |---|---|
-| `0` | Last 200 lines |
-| `1` | From the start |
-| `2`-`6` | Last 1m, 5m, 15m, 30m, 1h |
-| `s` `t` `w` | Autoscroll, timestamps, wrap |
-| `f` | Full screen |
-| `c` / `Ctrl-s` | Copy / save |
-| `Shift-c` / `m` | Clear / mark |
+| <kbd>0</kbd> | Last 200 lines |
+| <kbd>1</kbd> | From the start |
+| <kbd>2</kbd>-<kbd>6</kbd> | Last 1m, 5m, 15m, 30m, 1h |
+| <kbd>s</kbd> <kbd>t</kbd> <kbd>w</kbd> | Autoscroll, timestamps, wrap |
+| <kbd>f</kbd> | Full screen |
+| <kbd>c</kbd> / <kbd>Ctrl-s</kbd> | Copy / save |
+| <kbd>Shift-c</kbd> / <kbd>m</kbd> | Clear / mark |
 
 ## Shell
 
-All keys go to the container. `Ctrl-Shift-X` closes the shell.
+All keys go to the container.
+
+| Key | Action |
+|---|---|
+| <kbd>Ctrl-Shift-X</kbd> | Close the shell |
 
 ## Helm releases (`:helm`)
 
 | Key | Action |
 |---|---|
-| `r` | History (there, `r` rolls back) |
-| `y` / `d` | Manifest / notes |
-| `v` | Values (needs Secret reveal) |
-| `Ctrl-d` | Uninstall |
+| <kbd>r</kbd> | History (there, `r` rolls back) |
+| <kbd>y</kbd> / <kbd>d</kbd> | Manifest / notes |
+| <kbd>v</kbd> | Values (needs Secret reveal) |
+| <kbd>Ctrl-d</kbd> | Uninstall |
 
 ## Command bar
 
@@ -97,7 +125,7 @@ All keys go to the container. `Ctrl-Shift-X` closes the shell.
 | `:<resource> [ns]` | Any resource, CRDs included (`:pods`, `:deploy kube-system`) |
 | `:ns` `:ctx` | Namespaces, clusters |
 | `:overview` `:pulses` | Overview, Pulses dashboard |
-| `:helm` `:xray` `:rbac` `:can-i` | Helm, XRay, RBAC rules, your rights |
+| `:helm` `:xray <resource>` `:rbac` `:can-i` | Helm, XRay, RBAC rules, your rights |
 | `:pf` `:bm` | Port forwards, bookmarks |
 | `:ai` `:aikeys` | Assistant, your API keys |
 | `:admin` `:users` `:audit` `:backup` | Admin console |
@@ -107,6 +135,9 @@ All keys go to the container. `Ctrl-Shift-X` closes the shell.
 
 ## Differences from k9s
 
+<details>
+<summary>Where k9w deliberately differs, and why</summary>
+
 | k9w | Reason |
 |---|---|
 | `w` for wide columns | Browsers use `Ctrl-w` to close the tab |
@@ -114,3 +145,13 @@ All keys go to the container. `Ctrl-Shift-X` closes the shell.
 | `Ctrl-a` marks all rows | There is no aliases view |
 | `Shift-f` makes a link | A browser cannot listen on a port; for TCP run `k9w port-forward` |
 | `:ctx` lists clusters added by an admin | Not your local kubeconfig contexts |
+
+</details>
+
+---
+
+<div align="center">
+
+[← Configuration](Configuration) &nbsp;|&nbsp; [AI Assistant →](AI-Assistant)
+
+</div>

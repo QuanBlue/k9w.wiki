@@ -1,5 +1,9 @@
 # Development
 
+> The stack, make targets, tests and CI workflows.
+
+**On this page:** [Stack](#stack) · [Make targets](#make-targets) · [Frontend without a cluster](#frontend-without-a-cluster) · [End-to-end tests](#end-to-end-tests) · [Deployment tests](#deployment-tests) · [CI](#ci)
+
 Reference: [docs/development.md](https://github.com/QuanBlue/k9w/blob/master/docs/development.md), [architecture](https://github.com/QuanBlue/k9w/blob/master/docs/architecture.md), [API](https://github.com/QuanBlue/k9w/blob/master/docs/api.md), [decision records](https://github.com/QuanBlue/k9w/tree/master/docs/decisions).
 
 ## Stack
@@ -12,6 +16,11 @@ Reference: [docs/development.md](https://github.com/QuanBlue/k9w/blob/master/doc
 | Packaging | One static binary with `go:embed`; distroless non-root image; Helm and Kustomize |
 
 Needs Go 1.27+ and Node 22+.
+
+<p align="center">
+<img src="images/pulses.png" alt="Pulses dashboard" width="800"><br>
+<em>Pulses (<code>:pulses</code>) against the kind cluster of the end-to-end tests.</em>
+</p>
 
 ## Make targets
 
@@ -47,7 +56,10 @@ E2E_KUBECONFIG=/path/to/kind.kubeconfig make e2e
 hack/e2e/run.sh local                # one mode, binary already built
 ```
 
-The script refuses a context not named `kind-*`, because the fixtures bind `k9w:admin` to `cluster-admin`. Requirements and details: [hack/e2e/README.md](https://github.com/QuanBlue/k9w/blob/master/hack/e2e/README.md).
+> [!CAUTION]
+> The script refuses a context not named `kind-*`, because the fixtures bind `k9w:admin` to `cluster-admin`.
+
+Requirements and details: [hack/e2e/README.md](https://github.com/QuanBlue/k9w/blob/master/hack/e2e/README.md).
 
 ## Deployment tests
 
@@ -73,3 +85,11 @@ The script refuses a context not named `kind-*`, because the fixtures bind `k9w:
 If you change the chart, run `make kustomize`: CI fails when the base and the chart disagree.
 
 See [Releases](Releases) for how to publish a version.
+
+---
+
+<div align="center">
+
+[← Security](Security) &nbsp;|&nbsp; [Releases →](Releases)
+
+</div>

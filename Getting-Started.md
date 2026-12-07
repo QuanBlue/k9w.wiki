@@ -1,5 +1,9 @@
 # Getting Started
 
+> Try k9w on your machine, with Docker, or install it in a cluster.
+
+**On this page:** [1. Try it on your machine (no login)](#1-try-it-on-your-machine-no-login) · [2. Docker, with accounts and two-factor](#2-docker-with-accounts-and-two-factor) · [3. Quickest in-cluster install](#3-quickest-in-cluster-install) · [First steps in the app](#first-steps-in-the-app) · [Next](#next)
+
 k9w has three modes. The flags choose the mode.
 
 | Mode | How it starts | Login | Use it for |
@@ -21,7 +25,8 @@ make build
 
 Open `http://127.0.0.1:8080`. Add `--feature-exec` for the shell or `--read-only=false` for writes.
 
-> **Warning:** dev mode has no login and listens on `127.0.0.1` only. Anyone who can reach the port acts as you. Never expose it.
+> [!CAUTION]
+> Dev mode has no login and listens on `127.0.0.1` only. Anyone who can reach the port acts as you. Never expose it.
 
 ## 2. Docker, with accounts and two-factor
 
@@ -48,6 +53,11 @@ docker run --rm --network host --user "$(id -u):$(id -g)" \
 
 The cluster also needs bindings for the k9w groups. See [local mode](https://github.com/QuanBlue/k9w/blob/master/docs/local-mode.md#rbac-the-kubeconfig-identity-needs).
 
+<p align="center">
+<img src="images/login.png" alt="k9w sign-in screen" width="800"><br>
+<em>Sign-in: password first, then the second factor.</em>
+</p>
+
 ## 3. Quickest in-cluster install
 
 Needs Kubernetes 1.28+ and `kubectl` and `helm`.
@@ -69,7 +79,8 @@ helm install k9w oci://ghcr.io/quanblue/charts/k9w --version 0.1.3 \
 kubectl -n k9w port-forward svc/k9w 8080:80
 ```
 
-k9w only answers for the host in `externalURL`, so open exactly `http://localhost:8080`.
+> [!IMPORTANT]
+> k9w only answers for the host in `externalURL`, so open exactly `http://localhost:8080`.
 
 Create the first account. It prints a one-time link where you set a password and a second factor:
 
@@ -81,15 +92,36 @@ kubectl -n k9w exec deploy/k9w -- k9w user add alice --group k9w:super-admin
 
 | Key | Action |
 |---|---|
-| `j` `k` | Move down / up |
-| `Enter` / `Esc` | Drill down / go back |
-| `/` | Filter |
+| <kbd>j</kbd> <kbd>k</kbd> | Move down / up |
+| <kbd>Enter</kbd> / <kbd>Esc</kbd> | Drill down / go back |
+| <kbd>/</kbd> | Filter |
 | `:pods`, `:deploy`, `:ns`, `:ctx` | Command bar |
-| `?` | Keys of the current view |
+| <kbd>?</kbd> | Keys of the current view |
 | `:guide` | The user guide |
+
+<table>
+<tr>
+<td width="50%" align="center" valign="top">
+<img src="images/pods-dark.png" alt="Pods view in the k9s dark theme"><br>
+<em>Pods, default k9s dark theme</em>
+</td>
+<td width="50%" align="center" valign="top">
+<img src="images/pods-light.png" alt="Pods view in a light theme"><br>
+<em>The same view in a light theme (<code>:theme</code>)</em>
+</td>
+</tr>
+</table>
 
 ## Next
 
 - [Installation](Installation) for TLS, upgrades and uninstall
 - [Users, Roles and Access](Users-Roles-and-Access)
 - [Configuration](Configuration) to turn features on
+
+---
+
+<div align="center">
+
+[← Home](Home) &nbsp;|&nbsp; [Installation →](Installation)
+
+</div>

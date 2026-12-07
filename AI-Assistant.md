@@ -1,8 +1,16 @@
 # AI Assistant
 
-Off by default. It investigates the cluster **with your own permissions**, **cannot write**, and proposes fixes that you confirm or reject.
+> Off by default. It investigates the cluster **with your own permissions**, **cannot write**, and proposes fixes that you confirm or reject.
 
+**On this page:** [Turn it on](#turn-it-on) · [Providers](#providers) · [Keys](#keys) · [Limits](#limits) · [What it can do](#what-it-can-do) · [What it cannot do](#what-it-cannot-do) · [Security policy](#security-policy) · [Proposals](#proposals) · [Using it](#using-it)
+
+> [!WARNING]
 > **When it is on, cluster data you can read is sent to the model provider.** It has been tested only against scripted model servers.
+
+<p align="center">
+<img src="images/ai-proposal.png" alt="Assistant panel with a proposal to scale a deployment" width="800"><br>
+<em>The panel beside a view, with a proposal waiting for <code>y</code> or <code>n</code> (scripted model server).</em>
+</p>
 
 ## Turn it on
 
@@ -36,6 +44,11 @@ allowedGroups: [k9w:editor, k9w:super-admin]   # the default
 
 Check the keys with `k9w ai check`.
 
+<p align="center">
+<img src="images/ai-providers.png" alt="AI providers and models in the admin console" width="800"><br>
+<em>Providers and models in Admin &gt; AI (test provider).</em>
+</p>
+
 ## Keys
 
 - **Shared key:** set by an admin per provider (file, environment, Secret or console).
@@ -48,6 +61,11 @@ Check the keys with `k9w ai check`.
 - `requestsPerMinute` and `tokensPerDay`: global, per group, per user and for personal keys. `0` means unlimited.
 - When unset, the defaults are 20 requests per minute and 2,000,000 tokens per day per user. Set a spending cap at your provider too.
 - One running turn per user, at most 25 tool calls per turn by default.
+
+<p align="center">
+<img src="images/ai-usage.png" alt="AI usage and stored conversations per user" width="800"><br>
+<em>Per-user limits, usage and stored conversations in Admin &gt; AI.</em>
+</p>
 
 ## What it can do
 
@@ -84,11 +102,19 @@ A card expires after 10 minutes. On a read-only server (the default) a proposal 
 
 | Key / command | Action |
 |---|---|
-| `a` | Panel beside the view |
+| <kbd>a</kbd> | Panel beside the view |
 | `:ai` | Full screen |
-| `m` | Choose the model |
-| `Ctrl-c` | Stop the answer |
-| `Ctrl-l` | New conversation |
+| <kbd>m</kbd> | Choose the model |
+| <kbd>Ctrl-c</kbd> | Stop the answer |
+| <kbd>Ctrl-l</kbd> | New conversation |
 | `/help`, `/history`, `/compact`, `/ns`, `/export` | Slash commands |
 
 Conversations are stored encrypted: only their owner reads them, 10 per user, deleted after 7 days without use or on sign out everywhere (dev mode keeps them in memory).
+
+---
+
+<div align="center">
+
+[← Keybindings](Keybindings) &nbsp;|&nbsp; [Admin Console →](Admin-Console)
+
+</div>
