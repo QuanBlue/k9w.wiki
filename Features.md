@@ -1,6 +1,6 @@
 # Features
 
-> What k9w **v0.1.5** does: browse, operate and secure Kubernetes clusters from a browser tab.
+> What k9w **v0.2.0** does: browse, operate and secure Kubernetes clusters from a browser tab.
 
 **On this page:** [Feature map](#feature-map) · [Browse](#browse) · [Operate](#operate) · [Overview](#overview) · [Right-sizing](#rightsizing) · [Multi-cluster](#multi-cluster) · [Access control](#access) · [Sign-in](#sign-in) · [AI Assistant](#ai) · [Telegram alerts](#alerts) · [Admin console](#admin) · [Audit and backup](#audit) · [Look and feel](#look) · [Deploy](#deploy) · [Compared with k9s](#compared-with-k9s)
 
@@ -119,11 +119,11 @@ k9w is one static binary with a Go backend and an embedded web frontend. It foll
 
 ## <img src="images/icon-gauge.svg" alt="" width="22"> Right-sizing and sizing report (opt-in)
 
-- **Off by default** (`rightsizing.enabled: false`, `--rightsizing` false). A super-admin can switch it on or off globally at runtime in Admin > Clusters (<kbd>Shift</kbd>+<kbd>r</kbd>, **Edit > Right-sizing**) without a restart across every cluster and replica; that switch overrides the chart.
+- **Off by default** (`rightsizing.enabled: false`, `--rightsizing` false). A super-admin can switch it on or off per cluster at runtime in Admin > Clusters (**General** tab) without a restart; that per-cluster switch overrides the chart.
 - **Four tabs** in `:rightsizing` (`:rsz`): <kbd>1</kbd> **Workloads** (CPU and memory requests/limits vs p95 and peak use, `over`/`under` flags for waste, OOM or throttling risk, and estimated savings), <kbd>2</kbd> **Volumes** (PVC capacity, growth and suggested size), <kbd>3</kbd> **Nodes** (capacity, requests, usage and worker counts for a machine size) and <kbd>4</kbd> **Projection** (linear scaling to user counts per quarter and per namespace, with per-user figures and workers needed).
 - **Grouping and options:** <kbd>v</kbd> groups rows by namespace or StorageClass; the frame title shows the active grouping (`workload`, `namespace`, `PVC`, `StorageClass`, `node`), while period, headroom, horizon, source and savings sit in a compact bar above the table. <kbd>o</kbd> adjusts headroom (default 20%, `p95 × (1 + headroom)`), volume horizon, machine size and target utilisation (kept in the browser).
 - **Apply and export:** on a workload row, <kbd>u</kbd> (or <kbd>Enter</kbd>) previews the container diff and patches the workload through the normal write checks (audited as `set_resources`). <kbd>x</kbd> (or the `export (x)` toolbar button) exports an **XLSX** workbook (one sheet per section, subtotals, `SUM` formulas, frozen headers and filters), the active tab's **CSV**, or a zip of all CSVs (`k9w-sizing-<cluster>-<period>-<date>`, built in the browser with no Secrets or tokens).
-- **Per-cluster metrics source:** super-admins configure Prometheus or VictoriaMetrics (single-node or cluster with tenant, optional basic/bearer auth and CA) per cluster in Admin > Clusters (<kbd>p</kbd>). Without one, the primary cluster falls back to `ai.metrics.prometheus` or k9w's own metrics-server samples (up to 30 days in `k9w-rightsizing`). <kbd>p</kbd> cycles periods (`1d`, `7d`, `30d`, plus `90d` and `180d` with Prometheus/VictoriaMetrics).
+- **Per-cluster metrics source:** super-admins configure one unified Grafana-style Prometheus-compatible URL per cluster in Admin > Clusters (<kbd>p</kbd>) or declaratively in `metrics.clusters` (supports Prometheus, VictoriaMetrics single/cluster `/select/<tenant>/prometheus`, remote `*.svc` API-server proxy or `direct`, and PromQL label `filter`). Without one, the primary cluster falls back to k9w's own metrics-server samples (up to 30 days in `k9w-rightsizing`). <kbd>p</kbd> cycles periods (`1d`, `7d`, `30d`, plus `90d` and `180d` with Prometheus/VictoriaMetrics).
 
 <a name="multi-cluster"></a>
 
@@ -204,6 +204,7 @@ k9w is one static binary with a Go backend and an embedded web frontend. It foll
 - **Rules:** crash loops, OOM kills, pods Failed, nodes NotReady, volumes almost full (primary cluster, needs `volumeStats.enabled`), TLS certificates expiring (needs `alerts.certificateExpiry`) and suspected attacks (routed per cluster). Grouped within 2 minutes, repeated while open, followed by a "resolved" message. Message footers name the cluster only. **Open in k9w** opens the object of the alert, or the list filtered to its objects.
 - **Outbound HTTPS only:** long polling to `api.telegram.org` (one poller per unique bot token; with several replicas, one leader polls).
 - **Group assistant:** members of a linked group can ask `/ask <question>`, reply to a bot message, `@mention` the bot or press **Ask AI** under an alert. Read-only under the cluster's configured group role (`viewer` by default) and namespace scope, never reads Secrets, cannot propose or make changes, rate limited and audited without message text.
+- **Private Secret links and paired chat (opt-in):** paired users (`:telegram`) can verify with a 6-digit TOTP code in private chat for a 30-minute window to ask read-only questions as their own k9w identity (still never reading Secrets) and, when a super-admin turns on **Private Secret links** (`privateSecrets`, off by default) alongside `feature-secret-reveal`, request one-time 60-second `#tgsecret=` browser links via `/secret [cluster] <ns>/<name>` or the button under a group Secret refusal. Secret values never go to Telegram or the assistant, open only after pressing **Show Secret** without creating a session, and clear from the page after 60 seconds, on **Hide**, or when the tab is hidden.
 
 <a name="admin"></a>
 

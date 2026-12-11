@@ -15,6 +15,7 @@
 ## Turn it on
 
 - **Helm:** `--set ai.enabled=true`, then configure it in Admin console > AI. Or put providers in `ai.config`.
+- **Per-cluster policy:** super-admins can allow all models, restrict to selected models, or disable the assistant per cluster in Admin > Clusters > **General** (fails closed if the clusters store cannot be read).
 - **Local mode:** `--feature-ai`, optionally `--ai-config ai.yaml`.
 - **Dev mode:** both `--feature-ai` and `--ai-config` are required.
 
@@ -71,7 +72,7 @@ Check the keys with `k9w ai check`.
 
 - Read objects, events, logs, usage and Helm history that you may read.
 - **Right-sizing tool (`rightsizing`):** when right-sizing is enabled, inspect CPU and memory requests, limits, p95 and peak usage, `over`/`under`/`ok` status and suggested values for one Deployment, StatefulSet or DaemonSet you may read. It is read-only and cannot apply suggestions; you apply them in `:rightsizing`.
-- Query metrics history from a Prometheus or VictoriaMetrics source configured per cluster in Admin > Clusters (`p`) or via `ai.metrics.prometheus` on the primary cluster. The model fills fixed query templates and k9w checks your permissions first.
+- Query metrics history from each cluster's Prometheus-compatible metrics source configured in Admin > Clusters (`p`) or declaratively in `metrics.clusters`. The model fills fixed query templates (with any cluster label filter applied) and k9w checks your permissions first.
 - Take `@` mentions of resources and quotes of selected text.
 
 ## What it cannot do
@@ -107,6 +108,7 @@ When per-cluster Telegram alerts are enabled and a Telegram group is linked in A
 - **Read-only and scoped:** each cluster uses its own group identity (`_telegram` on the primary cluster, `_telegram-<cluster>` on remote clusters) with a role set by a `k9w:super-admin` (`viewer` by default, `editor` or `admin` — never `cluster-admin` or `super-admin`) and an optional namespace allowlist. Whatever the role, k9w blocks Secrets and Helm values/manifests, restricts reads to listed namespaces (and blocks cluster-scoped objects when namespaces are listed), disables all writes and proposals, enforces the assistant's security policy, and forces secret redaction.
 - **Rate limited:** capped per group per hour (`alerts.rateLimit.questionsPerHour`, default `20`) and per Telegram user per minute (`alerts.rateLimit.questionsPerUserPerMinute`, default `5`).
 - **Audited:** every question writes a `telegram_question` audit event recording the cluster id, Telegram user id and display name, group id, question length and tools used — never the question or answer text.
+- **Private chat & Secrets:** group chat never reads Secrets, whoever asks. Users who pair their personal Telegram account in k9w (`:telegram`) can send a 6-digit TOTP code in private chat with the bot to open a 30-minute window: free-text questions inside that window run as their own k9w identity (still read-only and still never reading Secrets; the account must be allowed to use the assistant, and the chat switch of the cluster must be on), and when both `feature-secret-reveal` and per-cluster **Private Secret links** (`privateSecrets`) are enabled, `/secret [cluster] <ns>/<name>` or the button added after a named Secret refusal sends a one-time 60-second `#tgsecret=` browser link that reveals values only in the browser after pressing **Show Secret**. Use `/lock` to end the window early or `/unpair` to disconnect.
 
 > [!WARNING]
 > Everyone in a linked Telegram group can ask questions and read answers, with or without a k9w account, and answers leave your network to Telegram. Restrict who can join the group and scope the group identity's namespaces accordingly.
