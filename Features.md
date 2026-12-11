@@ -19,7 +19,7 @@ k9w is one static binary with a Go backend and an embedded web frontend. It foll
 | [Right-sizing](#rightsizing) | Sizing report (workloads, volumes, nodes, projection), XLSX/CSV export | [Configuration](Configuration) |
 | [Multi-cluster](#multi-cluster) | Remote clusters, one per browser tab, per-cluster metrics source | [Admin Console](Admin-Console) |
 | [Access control](#access) | Users, groups, roles per cluster and namespace | [Users, Roles and Access](Users-Roles-and-Access) |
-| [Sign-in](#sign-in) | TOTP, passkeys, step-up, session list | [Security](Security) |
+| [Sign-in](#sign-in) | TOTP, passkeys, recovery codes, step-up, personal profile & activity | [Security](Security) |
 | [AI Assistant](#ai) | Investigates and proposes, cannot write; right-sizing tool and Telegram chat | [AI Assistant](AI-Assistant) |
 | [Telegram alerts](#alerts) | Per-cluster alerts and a read-only group assistant | [Admin Console](Admin-Console) |
 | [Admin console](#admin) | Eight sections for accounts, clusters, alerts and settings | [Admin Console](Admin-Console) |
@@ -159,7 +159,8 @@ k9w is one static binary with a Go backend and an embedded web frontend. It foll
 ## <img src="images/icon-key-round.svg" alt="" width="22"> Sign-in security
 
 - **A second factor is mandatory:** an authenticator app (TOTP) or a passkey (WebAuthn), with recovery codes.
-- **Step-up:** writes, shells, Secret reveals and new port forwards ask for a fresh verification.
+- **Personal profile (`:profile`, `:me`):** available to every role (including viewers). Includes an **Overview** with cluster roles and a security checklist; **Security** for password, self-service authenticator app setup/move/removal, recovery code regeneration, passkeys (`:passkeys`) and sessions (`:sessions`); **Telegram** pairing (`:telegram`); **Preferences** (theme, personal display timezone, start page at `/`, line wrap, reset to defaults — synced across browsers); **AI** defaults, personal API keys and bulk conversation cleanup; and **Activity** (`:activity`) to inspect your own recent sign-ins, security events and changes.
+- **Step-up:** writes, shells, Secret reveals, factor changes and new port forwards ask for a fresh verification.
 - **Sessions** have idle and absolute timeouts; `:sessions` lists them and ends them.
 - **Failed sign-ins** make the next attempts wait; no account is locked for good.
 - Passkeys need HTTPS at a host name, or `localhost`.
@@ -205,6 +206,7 @@ k9w is one static binary with a Go backend and an embedded web frontend. It foll
 - **Outbound HTTPS only:** long polling to `api.telegram.org` (one poller per unique bot token; with several replicas, one leader polls).
 - **Group assistant:** members of a linked group can ask `/ask <question>`, reply to a bot message, `@mention` the bot or press **Ask AI** under an alert. Read-only under the cluster's configured group role (`viewer` by default) and namespace scope, never reads Secrets, cannot propose or make changes, rate limited and audited without message text.
 - **Private Secret links and paired chat (opt-in):** paired users (`:telegram`) can verify with a 6-digit TOTP code in private chat for a 30-minute window to ask questions and ask for changes as their own k9w identity (the assistant never reads Secrets; a change is approved in k9w, never in the chat) and, when a super-admin turns on **Private Secret links** (`privateSecrets`, off by default) alongside `feature-secret-reveal`, request one-time 60-second `#tgsecret=` browser links via `/secret [cluster] <ns>/<name>` or the button under a group Secret refusal. With the second switch **Secrets in private chat** (`secretsInChat`, off by default) the bot sends the values instead and deletes them after a minute. Values never go to the assistant. A link opens only after pressing **Show Secret** without creating a session, and clear from the page after 60 seconds, on **Hide**, or when the tab is hidden.
+- **Account security notices:** paired users (`:telegram`) receive personal security notices in their private Telegram chat by default: new-browser sign-ins, password, authenticator, passkey and recovery-code changes, lockouts, Telegram pairing, and administrator resets, disables, enables or group changes. Turning them off requires a step-up and sends one last notice; removing TOTP does not stop them; CLI `k9w user …` commands run in another process and send none.
 
 <a name="admin"></a>
 
