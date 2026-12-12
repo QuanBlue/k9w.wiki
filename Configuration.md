@@ -2,7 +2,7 @@
 
 > The chart values, flags and environment variables that people change most.
 
-**On this page:** [Address](#address) · [Features (all safe by default)](#features-all-safe-by-default) · [Sign-in (auth)](#sign-in-auth) · [RBAC and protection](#rbac-and-protection) · [AI](#ai) · [Right-sizing (rightsizing)](#right-sizing-rightsizing) · [Object change history (history)](#object-change-history-history) · [Chat alerts (alerts)](#chat-alerts-alerts) · [NetworkPolicy](#networkpolicy) · [Backup (backup.objectStorage)](#backup-backupobjectstorage) · [Statistics, metrics and volume usage](#statistics-metrics-and-volume-usage) · [Audit log](#audit-log) · [Running outside Helm](#running-outside-helm)
+**On this page:** [Address](#address) · [Features (all safe by default)](#features-all-safe-by-default) · [Debug containers (debug)](#debug-containers-debug) · [Sign-in (auth)](#sign-in-auth) · [RBAC and protection](#rbac-and-protection) · [AI](#ai) · [Right-sizing (rightsizing)](#right-sizing-rightsizing) · [Object change history (history)](#object-change-history-history) · [Chat alerts (alerts)](#chat-alerts-alerts) · [NetworkPolicy](#networkpolicy) · [Backup (backup.objectStorage)](#backup-backupobjectstorage) · [Statistics, metrics and volume usage](#statistics-metrics-and-volume-usage) · [Audit log](#audit-log) · [Running outside Helm](#running-outside-helm)
 
 This page lists the settings people change most. The full lists are the [chart README](https://github.com/QuanBlue/k9w/blob/master/deploy/helm/k9w/README.md), [values.yaml](https://github.com/QuanBlue/k9w/blob/master/deploy/helm/k9w/values.yaml), the [values table](https://github.com/QuanBlue/k9w/blob/master/docs/deploy.md#values) and `k9w serve -h`.
 
@@ -23,6 +23,7 @@ This page lists the settings people change most. The full lists are the [chart R
 |---|---|---|---|
 | `features.readOnly` | `true` | `--read-only=false` | Allow edit, delete, scale, restart, drain and more |
 | `features.exec` | `false` | `--feature-exec` | Shell into containers |
+| `features.debug` | `false` | `--feature-debug` | Master switch for debug containers (`Shift-d`; ephemeral, copy pod, and node; also needs `features.exec`; see [Debug Containers](Debug-Containers)) |
 | `features.secretReveal` | `false` | `--feature-secret-reveal` | Show Secret and Helm values |
 | `features.portForward` | `false` | `--feature-port-forward` | Port forwarding; set `portForwardOrigin` to a separate host |
 | `ai.enabled` | `false` | `--feature-ai` | The AI assistant |
@@ -36,6 +37,21 @@ A disabled feature is refused by the server, not only hidden.
 <img src="images/admin-server.png" alt="Server settings with the feature switches" width="800"><br>
 <em>The feature switches in Admin &gt; Server (local mode; read-only in a cluster).</em>
 </p>
+
+## Debug containers (`debug`)
+
+All debug modes require `features.exec` (`--feature-exec`), global `features.debug` (`--feature-debug`), and the cluster's own Debug switch in **Admin > Clusters > Edit > Debug** (all off by default). Global settings (`feature-debug`, `debug-images`, `debug-sysadmin-profile`, `debug-pod-ttl`) live under **Admin > Server > Debug** alongside a read-only **Sweeper** status block; per-cluster switches (`enabled`, `node.enabled`, `node.namespace`) live in **Admin > Clusters > Edit > Debug** (or `debug.clusters`). See [Debug Containers](Debug-Containers).
+
+| Helm value | Setting / UI | Flag / Env | Default | Purpose |
+|---|---|---|---|---|
+| `features.debug` | `feature-debug` (Admin > Server > Debug) | `--feature-debug` / `K9W_FEATURE_DEBUG` | `false` | Global master switch for debug containers (`Shift-d`); when off, debug is off on every cluster; adds `pods/ephemeralcontainers` to `<release>-edit` on the primary cluster |
+| `debug.images` | `debug-images` (Admin > Server > Debug) | `--debug-images` / `K9W_DEBUG_IMAGES` | `busybox:1.36` ("basic shell tools"), `nicolaka/netshoot:v0.13` ("network troubleshooting"), `alpine:3.21` ("apk package manager") | Ordered OCI image allowlist — users may pick only from this list (`{image, description}` objects, or plain strings / legacy comma list; first row is the default; max 32, no duplicates). Uses the target pod's `imagePullSecrets` (node debug pods have none); mirror images to an internal registry in air-gapped clusters |
+| `debug.sysadminProfile` | `debug-sysadmin-profile` (Admin > Server > Debug) | `--debug-sysadmin-profile` / `K9W_DEBUG_SYSADMIN_PROFILE` | `false` | Offer the privileged `sysadmin` kubectl profile |
+| `debug.podTTL` | `debug-pod-ttl` (Admin > Server > Debug) | `--debug-pod-ttl` / `K9W_DEBUG_POD_TTL` | `1h` | `activeDeadlineSeconds` TTL for copy/node debug pods (`5m`–`24h`) |
+| `debug.clusters.<id>` | Admin > Clusters > Edit > Debug | `--debug-clusters` / `K9W_DEBUG_CLUSTERS` | primary `{enabled: true, node: {enabled: false, namespace: "default"}}`; added clusters `{enabled: false, …}` | Per-cluster debug defaults (`default` or remote cluster id); console overrides in Admin > Clusters > Edit > Debug win per cluster |
+| `debug.node.enabled` | *(primary cluster default)* | `--debug-node-enabled` / `K9W_DEBUG_NODE_ENABLED` | `false` | Primary cluster (`default`) deployment default for node debug pods (admin / cluster-admin only; overridden by `debug.clusters.default.node` or Admin > Clusters > Edit > Debug) |
+| `debug.node.namespace` | *(primary cluster default)* | `--debug-node-namespace` / `K9W_DEBUG_NODE_NAMESPACE` | `default` | Primary cluster (`default`) deployment default namespace for node debug pods (DNS-1123 label) |
+| `debug.sweeper.enabled` | *(read-only in Admin > Server > Debug)* | `--debug-sweeper` / `K9W_DEBUG_SWEEPER` | `false` | Deployment-only: delete finished or expired (`> 2×podTTL`) pods carrying both `k9w.io/debug` and `app.kubernetes.io/managed-by=k9w` every 10 min |
 
 ## Sign-in (`auth`)
 
