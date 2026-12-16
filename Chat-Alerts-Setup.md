@@ -136,20 +136,21 @@ A send-only channel only sends alerts (and the `▶` / **Test** buttons still wo
 
 One Telegram alert group can hold several k9w bots — for example, one bot per cluster or per k9w install.
 
-**How Telegram delivers messages:** Telegram bots start in **privacy mode** by default (`getMe` returns `can_read_all_group_messages: false`). In privacy mode, a bot in a group only receives `/cmd@thisbot`, replies to its own messages, and a general `/cmd` (such as `/ask question` or `/ask @otherbot question` with a space) only when it was the last bot to post in the group. A bot that is a group admin, or has privacy mode disabled in `@BotFather`, receives every message. k9w bots never see each other's messages, so only Telegram knows which bot posted last.
+**How Telegram delivers messages:** Telegram bots start in **privacy mode** by default (`getMe` returns `can_read_all_group_messages: false`). In privacy mode, a bot in a group only receives `/cmd@thisbot`, replies to its own messages, and a general `/cmd` (such as `/ask question` or `/ask @otherbot question` with a space) only when it was the last bot to post in the group. A bot that is a group admin, or has privacy mode disabled in `@BotFather`, receives every user message. k9w bots never see each other's messages, so when every k9w bot sees the same user messages, k9w tracks which bot users addressed most recently in that group and routes unnamed `/ask` commands to that one bot.
 
-**Recommended setup: keep the k9w bots out of the group admins** (privacy mode on, the default). Then:
+**Recommended setup: make every k9w bot a group admin** (no admin rights needed; turn on **Delete messages** only for automatic cleanup of leaked `/pair` or TOTP codes), or disable privacy mode in `@BotFather` (`/setprivacy` → **Disable**, then remove the bot from the group and add it back). Then:
 
 | You write | Who answers |
 |---|---|
-| `/ask <question>` | Only the bot that posted last in the group (its last alert or answer). |
-| `/ask@<bot> <question>` (no space, or pick `/ask` from Telegram's command list) | The named bot, always. |
-| `/ask @<bot> <question>` (with a space) | The named bot if it posted last. Otherwise the bot that posted last replies with how to reach `@<bot>` (at most once a minute per group). |
-| A reply to a bot's alert or answer | That bot. |
+| `/ask@<bot> <question>`, `/ask @<bot> <question>` (any spaces), `/ask <question> @<bot>`, or `@<bot> <question>` | The named bot, always (other bots stay quiet). |
+| A reply to a k9w bot's alert or answer | That bot. |
+| A reply to another k9w bot's alert or answer that names a different k9w bot (`/ask`, `/new <question>`, or `@<bot> <question>`) | The named bot does not call the AI; it replies with a short redirect pointing you to `/ask@<owner> …` for that cluster. |
+| A reply to a non-k9w bot's message (for example Alertmanager or Grafana) with `/ask …` or `@<bot> …` | The named k9w bot — or, for an unnamed `/ask`, the last-addressed k9w bot (falling back to the lowest-ID k9w bot admin, excluding seen non-k9w bots) — answers using the replied message as context. |
+| `/ask <question>` (unnamed, or bare `/ask`) | Only the k9w bot users addressed most recently in this group (remembered for 24 hours across restarts). In a fresh group, only one bot answers (the k9w bot administrator with the lowest Telegram user ID; bots seen authoring non-k9w replied messages are excluded for 24 hours). |
 
-**Alternative: make every k9w bot a group admin** (no rights needed; turn on **Delete messages** only for automatic cleanup of leaked `/pair` or TOTP codes), or disable privacy mode in `@BotFather` (`/setprivacy` → **Disable**, then remove the bot from the group and add it back). Every bot then receives every message, so `/ask @<bot> …`, `/ask … @<bot>`, and `@<bot> …` reach the named bot, but an unnamed `/ask …` is answered by every bot.
+**Alternative: privacy mode only (bots not group admins, the default):** keep the k9w bots out of the group admins with privacy mode on. Then `/ask@<bot> <question>` (no space, or pick `/ask` from Telegram's command list) always reaches the named bot, a reply to a bot reaches that bot, and an unnamed `/ask <question>` goes only to the bot that posted last in the group. Writing `/ask @<bot> <question>` with a space only reaches `@<bot>` if it posted last; otherwise the bot that posted last replies (at most once a minute per group) advising either making each k9w bot a group admin or writing `/ask@<bot> …` with no space.
 
-**Accepted forms for naming a bot** (case-insensitive; trailing `,.:;!?` is stripped): `/ask@<bot> …`, `/ask@<bot>, …`, `/ask@<bot>: …`, `/ask @<bot> …`, `/ask @<bot>, …`, `/ask … @<bot>`, and `@<bot> …`. A bot username (`@…bot`) anywhere in the message counts as naming that bot: only the named bot(s) answer, each for its own cluster, and the other bots stay quiet.
+**Accepted forms for naming a bot** (case-insensitive; trailing `,.:;!?` is stripped): `/ask@<bot> …`, `/ask@<bot>, …`, `/ask@<bot>: …`, `/ask @<bot> …`, `/ask   @<bot> …` (any number of spaces), `/ask @<bot>, …`, `/ask … @<bot>`, and `@<bot> …`. A bot username (`@…bot`) anywhere in the message counts as naming that bot: only the named bot(s) answer, each for its own cluster, and the other bots stay quiet.
 
 **Admin > Clusters > Edit > Alerts** shows on each Telegram channel whether privacy mode is on for its bot.
 
