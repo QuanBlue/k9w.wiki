@@ -57,9 +57,13 @@ When enabled globally (`feature-exec` and `feature-debug`) and on the selected c
 
 Node pods are labelled `k9w.io/debug: node` and `app.kubernetes.io/managed-by: k9w`, carry `activeDeadlineSeconds = debug-pod-ttl`, and are deleted automatically when you exit or disconnect. If Kubernetes refuses the pod due to Pod Security Admission or a missing namespace, k9w names the namespace and the exact `kubectl` fix.
 
-Inside a node debug session, the shell runs in the debug image rather than directly on the host. Run `chroot /host` to use the node's own tools (`systemctl`, `journalctl`, `crictl`); on a control-plane node, `kubectl` needs `--kubeconfig /etc/kubernetes/admin.conf` (for example `kubectl --kubeconfig /etc/kubernetes/admin.conf get nodes`). `exit` leaves the chroot.
+Inside a node debug session, the shell runs in the debug image rather than directly on the host. Run `chroot /host` to use the node's own tools (`systemctl`, `journalctl`, `crictl`); on a control-plane node, `kubectl` needs `--kubeconfig /etc/kubernetes/admin.conf` (for example `kubectl --kubeconfig /etc/kubernetes/admin.conf get nodes`). `exit` leaves the chroot. If the node's own shell setup prints errors at each prompt (such as `grep: tty: No such file or directory`: a prompt script that runs `tty`, which has no terminal inside the chroot), use `chroot /host bash --norc` to skip the node's bashrc.
 
 Pod, debug, and node shells use an Ubuntu-style colored `user@host:path$` prompt (`#` for root) that stays active in any `bash` started later (including after `chroot /host`), add `ls` colors and `ll` when missing, and show ghost command suggestions from commands typed in the session plus built-ins (`Tab` or `→` accepts, `Esc` dismisses). Switch off input methods that compose characters while typing in the terminal, since composed keystrokes arrive as backspace plus replacement and can garble the line.
+
+## Several sessions at once: terminal tabs
+
+Each debug session opens in a new tab of the terminal area (`:term`), next to pod shells, so you can keep a node debug shell on two nodes, or a node and a pod, and switch with <kbd>alt-1</kbd>-<kbd>alt-9</kbd> or <kbd>alt-←</kbd>/<kbd>alt-→</kbd>. <kbd>alt-t</kbd> (or `+` in the tab bar) finds a pod or node on any cluster you can see and opens the Debug dialog for it. <kbd>alt-\\</kbd> shows two tabs side by side. Leaving the area keeps the sessions running; <kbd>alt-w</kbd> closes a tab, after asking, and deletes its copy or node debug pod. A session that ends keeps its tab, marked `ended`, with a flash saying what happened to the pod. `⬆` and `⬇` in the tab bar move a file (up to 20 MiB by default) into or out of the debug container, for example a capture written to `/tmp`. After a reload the tabs come back closed: reopening one creates a new debug pod. See [Keybindings](Keybindings#terminal-tabs-term).
 
 ## Security profiles
 
