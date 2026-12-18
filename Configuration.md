@@ -145,6 +145,19 @@ Configured per cluster in **Admin > Clusters > Edit > Alerts** (`n`) — with an
 
 Per-cluster **Private Secret links** (`privateSecrets`, off by default) is toggled live by a `k9w:super-admin` in Admin > Clusters → Alerts and also requires `features.secretReveal` (`--feature-secret-reveal`) to redeem links.
 
+## Alerts receiver (`alerts.receiver`, `ingress.alertsReceiver`)
+
+Receives alerts from Prometheus and vmalert as Alertmanager does. Off by default. Full guide: [Alertmanager](Alertmanager).
+
+| Value | Default | Meaning |
+|---|---|---|
+| `alerts.receiver.enabled` | `false` | Listens on its own port (flag `--alerts-listen`, env `K9W_ALERTS_LISTEN`) and adds the container and Service port |
+| `alerts.receiver.port` | `9094` | 1024 to 65535, not 8080 |
+| `alerts.receiver.from` | `[]` | NetworkPolicy sources of that port; empty: namespaces labelled `k9w.io/alerts-sender=true` |
+| `ingress.alertsReceiver.enabled` | `false` | Also serves the two ingest routes on the web port (flag `--alerts-ingest-on-main`, env `K9W_ALERTS_INGEST_ON_MAIN`), for senders outside the cluster. Needs `alerts.receiver.enabled` |
+
+Ingest, read and silence tokens are made per cluster in **Admin > Clusters > Edit > Alerts > Sources**. Edit the cluster’s routing in **Routing**. Helm values in `alerts.clusters.<id>.config` lock the top-level sections they set and `alerts.clusters.<id>.bindings` locks receiver bindings. Saves with different locked values return `409 helm_managed`.
+
 ## Declarative remote clusters (`clusters`)
 
 | Value | Default | Flag | Purpose |
@@ -161,6 +174,7 @@ By default (`networkPolicy.enabled: true`), the chart restricts egress ports onl
 | `networkPolicy.metrics` | `enabled: false`, `ports: [9090, 8428]` | Egress to metrics sources set in the console. The ports of `metrics.clusters` URLs are open by themselves, except with `strict`, which requires this rule and its `to` |
 | `networkPolicy.telegram` | `enabled: true`, `ports: [443]` | Egress to `api.telegram.org` (with `alerts.enabled`; `strict` requires `to`) |
 | `networkPolicy.mattermostCompatible` | `enabled: false`, `ports: [443]` | Egress to a Mattermost-compatible chat server or bot gateway (opened when `enabled: true`, `to` is set, or any `alerts.mattermostCompatible.clusters` / `existingSecrets` entry is set; `strict` requires `to`; deprecated alias `networkPolicy.mattermost`) |
+| `networkPolicy.alertWebhooks` | `enabled: false`, `ports: [443]` | Egress to routing webhooks. Strict mode requires `to`. Webhook URLs also pass the network guard. |
 | `networkPolicy.egressToClusters` | `[]` | Egress CIDRs and ports for remote Kubernetes API servers |
 | `networkPolicy.ai`, `networkPolicy.audit` | `enabled: false` | Egress to AI providers (the ports in `ai.config` are open by themselves, except with `strict`) and audit webhooks (per-cluster metrics sources use `networkPolicy.metrics`) |
 
